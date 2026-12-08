@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Роман Ермаков — контент продюсер</title>
+<title>Роман Ермаков — контент-продюсер</title>
 <style>
   @font-face {
     font-family: 'Inter';
@@ -74,7 +74,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.94) 80%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.88) 55%, rgba(0,0,0,0.95) 75%, rgba(0,0,0,0) 100%);
   }
   .hero-inner {
     position: relative;
@@ -463,10 +463,34 @@
   }
   #lightbox.open { display: flex; }
   #lightbox img {
-    max-width: 100%;
+    width: min(1150px, 100%);
     max-height: 100%;
+    object-fit: contain;
     border-radius: 8px;
     cursor: default;
+  }
+
+  /* ---------- Video modal (увеличение без fullscreen) ---------- */
+  #vmodal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    cursor: zoom-out;
+  }
+  #vmodal.open { display: flex; }
+  #vmodal video {
+    width: min(1100px, 100%);
+    max-height: 100%;
+    border-radius: 12px;
+    background: #000;
+    cursor: default;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
   }
 
   /* ---------- Edit mode ---------- */
@@ -540,9 +564,9 @@
     <source src="assets/videos/opening.mp4" type="video/mp4">
   </video>
   <div class="hero-inner">
-    <span class="role" data-e="role">контент продюсер</span>
+    <span class="role" data-e="role">контент-продюсер</span>
     <h1 data-e="h1">Роман Ермаков</h1>
-    <p class="pitch" data-e="pitch">Закрываю полный цикл контент-производства в&nbsp;одно лицо: от&nbsp;стратегии и&nbsp;сценария до&nbsp;съёмки, монтажа и&nbsp;аналитики. Четыре года в&nbsp;нише недвижимости СПб — делаю контент, который приводит лидов.</p>
+    <p class="pitch" data-e="pitch">Четыре года в&nbsp;нише недвижимости СПб&nbsp;— делаю контент, который приводит лидов. Закрываю полный цикл контент-производства: от&nbsp;стратегии и&nbsp;сценария до&nbsp;съёмки, монтажа и&nbsp;аналитики.</p>
     <div class="hero-stats">
       <span class="chip"><b>10 млн</b> просмотров</span>
       <span class="chip"><b>5 лет</b> в коммерческом видео</span>
@@ -581,7 +605,7 @@
     <div class="sec-head">
       <span class="sec-num">Результаты</span>
       <h2 data-e="h2-numbers">Контент, который продаёт</h2>
-      <p class="sec-lead" data-e="lead-numbers">Канал агентства недвижимости веду в&nbsp;одиночку: стратегия, производство, публикация, аналитика. Главная метрика — не&nbsp;охваты, а&nbsp;заявки. Детали воронки — под&nbsp;NDA, готов обсудить на&nbsp;собеседовании.</p>
+      <p class="sec-lead" data-e="lead-numbers">Главная метрика — не&nbsp;охваты, а&nbsp;заявки. Детали воронки — под&nbsp;NDA.</p>
     </div>
     <div class="stats">
       <div class="stat"><div class="num">10 млн</div><div class="lbl" data-e="st1">просмотров канала</div></div>
@@ -592,7 +616,7 @@
     <div class="shots">
       <figure><img src="assets/analytics/channel.png" alt="Общая статистика канала" class="zoomable"><figcaption data-e="cap1">Канал за&nbsp;всё время: просмотры, подписчики, часы просмотра</figcaption></figure>
       <figure><img src="assets/analytics/long.png" alt="Аналитика длинных роликов" class="zoomable"><figcaption data-e="cap2">Длинный формат: CTR, удержание вступления</figcaption></figure>
-      <figure><img src="assets/analytics/shorts.png" alt="Аналитика коротких роликов" class="zoomable"><figcaption data-e="cap3">Shorts: лучшие ролики — 790 и&nbsp;724&nbsp;тыс. просмотров</figcaption></figure>
+      <figure><img src="assets/analytics/shorts.png" alt="Аналитика коротких роликов" class="zoomable"><figcaption data-e="cap3">Shorts: просмотры и&nbsp;подписки</figcaption></figure>
     </div>
   </section>
 
@@ -600,15 +624,15 @@
   <section id="videos">
     <div class="sec-head">
       <span class="sec-num">Длинный формат</span>
-      <h2 data-e="h2-videos">Обзоры и аналитика рынка</h2>
-      <p class="sec-lead" data-e="lead-videos">Обзоры&nbsp;ЖК, разборы застройщиков, ипотека и&nbsp;тренды рынка. Полный цикл на&nbsp;мне: сценарий, съёмка, спикер, монтаж, цветокоррекция, моушн, саунд-дизайн, обложка, SEO.</p>
+      <h2 data-e="h2-videos">Конвейер воронки продаж</h2>
+      <p class="sec-lead" data-e="lead-videos">Полный цикл на&nbsp;мне: сценарий, съёмка, спикер, монтаж, цветокоррекция, моушн, саунд-дизайн, обложка, SEO.</p>
     </div>
     <div class="videos">
       <div class="vcard">
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/skidki.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/skidki.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt1">Началось! Скидки до&nbsp;20% на&nbsp;квартиры в&nbsp;СПб</div>
       </div>
@@ -616,7 +640,7 @@
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/setl_dvorcovy.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/setl_dvorcovy.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt2">Старт продаж ЖК&nbsp;Сетл Дворцовый и&nbsp;сравнение с&nbsp;КВС Любоград</div>
       </div>
@@ -624,7 +648,7 @@
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/materik.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/materik.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt4">Дно пробито! Что не&nbsp;так с&nbsp;ЖК&nbsp;Материк от&nbsp;Петрострой</div>
       </div>
@@ -632,7 +656,7 @@
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/gorod_pervyh.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/gorod_pervyh.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt5">Ловушка для&nbsp;покупателей! ЖК&nbsp;Город первых от&nbsp;ЦДС</div>
       </div>
@@ -640,7 +664,7 @@
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/murino_romashki.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/murino_romashki.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt6">Ад в&nbsp;Мурино! ЖК&nbsp;Ромашки и&nbsp;Силы природы</div>
       </div>
@@ -648,7 +672,7 @@
         <div class="vwrap">
           <video controls preload="none" src="assets/videos/lampo.mp4"></video>
           <div class="vcover" style="--thumb: url('assets/posters/lampo.jpg')"></div>
-          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+          <button class="expand" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
         </div>
         <div class="vtitle" data-e="vt7">Дно пробито! ЖК&nbsp;Лампо в&nbsp;Мурино</div>
       </div>
@@ -659,7 +683,7 @@
   <section id="shorts">
     <div class="sec-head">
       <span class="sec-num">Короткий формат</span>
-      <h2 data-e="h2-shorts">Shorts с миллионными охватами</h2>
+      <h2 data-e="h2-shorts">Конвейер охватных shorts</h2>
       <p class="sec-lead" data-e="lead-shorts">Историческая линейка о&nbsp;Петербурге — контент, который расширяет аудиторию канала за&nbsp;пределы покупателей квартир и&nbsp;прогревает её&nbsp;для&nbsp;основных роликов.</p>
     </div>
     <div class="shorts-row">
@@ -710,8 +734,7 @@
   <section id="covers">
     <div class="sec-head">
       <span class="sec-num">Дизайн</span>
-      <h2 data-e="h2-covers">Дизайн код</h2>
-      <p class="sec-lead" data-e="lead-covers">Дизайн-система обложек — тоже моя работа: единая конструкция, крупная типографика, акцентный цвет рубрики. Нажмите, чтобы рассмотреть.</p>
+      <h2 data-e="h2-covers">Обложки на YouTube</h2>
     </div>
     <div class="covers">
       <img src="assets/covers/1.jpg" alt="Обложка канала" class="zoomable">
@@ -749,10 +772,10 @@
   <section id="ai">
     <div class="sec-head">
       <span class="sec-num">ИИ в производстве</span>
-      <h2 data-e="h2-ai">ИИ как усилитель, а не замена</h2>
+      <h2 data-e="h2-ai">Конкурентное преимущество</h2>
     </div>
-    <p class="ai-lead" data-e="ai-quote">ИИ уже часть конкурентной среды: игнорировать его — значит проигрывать в&nbsp;скорости. Но&nbsp;подход «всё через ИИ» даёт однотипный пустой контент, который сливается с&nbsp;массой. Мой принцип: черновую работу и&nbsp;рутину отдаю инструментам, финальные решения остаются за&nbsp;человеком.</p>
-    <p class="ai-note" data-e="ai-note">Каждый ИИ-черновик — сценарий, визуал, озвучка — проходит ручную доработку.</p>
+    <p class="ai-lead" data-e="ai-quote">ИИ кардинальным образом повлиял на&nbsp;производительность труда и&nbsp;оптимизацию расходов. Однако важно помнить, что конечный потребитель, это человек. Количество никогда не&nbsp;должно идти в&nbsp;ущерб качеству.</p>
+    <p class="ai-note" data-e="ai-note">Каждый ИИ черновик&nbsp;– сценарий, визуал или озвучка обязательно вручную редактируется и&nbsp;дорабатывается.</p>
     <div class="ai-grid">
       <div class="ai-item"><b>Генерация изображений и видео</b><p>Быстрые концепты, фоны, элементы обложек</p></div>
       <div class="ai-item"><b>Озвучка и нейроаватары</b><p>Черновая озвучка, тесты драматургии до&nbsp;съёмки</p></div>
@@ -767,14 +790,13 @@
   <section id="contacts" class="contacts">
     <span class="sec-num">Контакты</span>
     <h2 data-e="h2-contacts">Обсудим ваш контент?</h2>
-    <p class="sub" data-e="sub-contacts">Санкт-Петербург, удалённо или гибрид. Быстрее всего — в&nbsp;Телеграме.</p>
+    <p class="sub" data-e="sub-contacts">Быстрее всего — в&nbsp;Телеграме.</p>
     <div class="contact-links">
       <a class="btn btn-main btn-tg" href="https://t.me/mooddissonance">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.5 1.4 1.7 5.4c.3 1 1.5 1.3 2.3.6l2.5-2.4 4.6 3.4c.8.6 2 .2 2.2-.8l2.3-14.8zM8.6 12.6l9.2-6.4c.2-.2.5.1.3.3l-7.5 7-.3 3-2-3.7c-.1-.1 0-.3.3-.5z"/></svg>
         Telegram — @mooddissonance
       </a>
     </div>
-    <p class="bb-link" style="margin-top: 22px;"><a href="brandbook.html" style="color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 1px dashed var(--muted);">Брендбук канала — отдельная страница</a></p>
   </section>
 
 </div>
@@ -786,6 +808,9 @@
 
 <!-- Lightbox -->
 <div id="lightbox"></div>
+
+<!-- Video modal -->
+<div id="vmodal"></div>
 
 <!-- Edit bar -->
 <div id="editbar">
@@ -811,17 +836,41 @@
     });
   });
 
-  /* ---------- Expand: нативный fullscreen того же видео — просмотр не прерывается ---------- */
+  /* ---------- Expand: модалка по центру на затемнённом фоне, просмотр не прерывается ---------- */
+  var vmodal = document.getElementById('vmodal');
+  var vmHome = null, vmNext = null;
+
+  function closeVmodal() {
+    var v = vmodal.querySelector('video');
+    if (v && vmHome) vmHome.insertBefore(v, vmNext);
+    vmodal.classList.remove('open');
+    vmHome = vmNext = null;
+    document.body.style.overflow = '';
+  }
+
+  vmodal.addEventListener('click', function (e) {
+    if (e.target === vmodal) closeVmodal();
+  });
+
   document.querySelectorAll('button.expand').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var wrap = btn.closest('.vwrap');
       wrap.classList.add('playing');
       var v = wrap.querySelector('video');
-      if (!v) return;
-      if (v.requestFullscreen) v.requestFullscreen();
-      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); /* iOS Safari */
+      if (!v || vmodal.classList.contains('open')) return;
+      vmHome = wrap;
+      vmNext = v.nextSibling;
+      vmodal.appendChild(v); /* перенос элемента не прерывает воспроизведение */
+      vmodal.classList.add('open');
+      document.body.style.overflow = 'hidden';
       if (v.paused) v.play();
     });
+  });
+
+  /* своя кнопка увеличения есть — нативный fullscreen в контролах не нужен */
+  document.querySelectorAll('.vwrap video').forEach(function (v) {
+    v.setAttribute('controlsList', 'nofullscreen');
+    v.setAttribute('disablepictureinpicture', '');
   });
 
   /* ---------- Lightbox для изображений ---------- */
@@ -837,7 +886,7 @@
     if (e.target === lb) closeLb();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeLb();
+    if (e.key === 'Escape') { closeLb(); closeVmodal(); }
   });
 
   document.querySelectorAll('img.zoomable').forEach(function (img) {
