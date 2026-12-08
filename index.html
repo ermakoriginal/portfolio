@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Роман Ермаков — контент продюсер</title>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/InterVariable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Dela Gothic One';
+    src: url('assets/fonts/DelaGothicOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Disruptors Script';
+    src: url('assets/fonts/DisruptorsScript.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  :root {
+    /* 60% — чёрный фон */
+    --bg: #000000;
+    /* 30% — плашки и элементы интерфейса */
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+    --line: #2a2a2a;
+    /* 10% — единственный акцент */
+    --accent: #00baff;
+    --text: #f0f0f0;
+    --muted: #9c9c9c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg) url('assets/texture_grunge.jpg') center / cover fixed no-repeat;
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  img, video { max-width: 100%; }
+  a { color: var(--accent); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  p { text-wrap: pretty; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.94) 80%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 120px 32px 72px;
+  }
+  .hero .role {
+    font-family: 'Disruptors Script', cursive;
+    color: var(--accent);
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 1.1;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Dela Gothic One', 'Inter', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(38px, 6.4vw, 76px);
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+  }
+  .hero .pitch {
+    margin-top: 20px;
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .hero .pitch b { color: var(--text); font-weight: 600; }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: rgba(20,20,20,0.78);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .chip b { color: var(--text); font-weight: 700; }
+  .hero-cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-main { background: var(--accent); color: #000; }
+  .btn-main:hover { background: #4dd0ff; }
+  .btn-ghost { border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 76px 0; }
+  .sec-num {
+    font-family: 'Disruptors Script', cursive;
+    color: var(--accent);
+    font-size: clamp(56px, 7vw, 100px);
+    line-height: 1.1;
+    display: block;
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: 'Dela Gothic One', 'Inter', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(26px, 3.8vw, 40px);
+    letter-spacing: 0.01em;
+    line-height: 1.12;
+  }
+  .sec-lead { margin-top: 14px; color: var(--muted); max-width: 62ch; }
+  .sec-head { margin-bottom: 40px; }
+
+  /* ---------- Pipeline ---------- */
+  .pipe {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .step .n { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
+  .step h3 { margin: 8px 0 6px; font-size: 15px; font-weight: 700; }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 14px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat .num {
+    font-family: 'Dela Gothic One', 'Inter', sans-serif;
+    font-size: clamp(24px, 2.8vw, 34px);
+    line-height: 1.1;
+  }
+  .stat .lbl { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+
+  /* ---------- Zoomable media ---------- */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .shots figure {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+    transition: opacity 0.2s;
+  }
+  .shots img:hover { opacity: 0.85; }
+  .shots figcaption { padding: 12px 18px; font-size: 13px; color: var(--muted); }
+
+  /* ---------- Videos ---------- */
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .vcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .vwrap { position: relative; }
+  .vwrap video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  /* превью: заблюренный и сильно затемнённый стоп-кадр + иконка play */
+  .vcover {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s;
+  }
+  .vcover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--thumb);
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px) brightness(0.32) saturate(0.7);
+    transform: scale(1.06);
+  }
+  .vcover:hover::before { filter: blur(3px) brightness(0.42) saturate(0.8); }
+  .vcover svg {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+    transition: transform 0.2s;
+  }
+  .vcover:hover svg { transform: scale(1.08); }
+  .vwrap.playing .vcover { opacity: 0; pointer-events: none; }
+  .expand {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    color: #e8e8e8;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s, color 0.2s;
+  }
+  .expand:hover { background: var(--accent); color: #000; }
+  .expand svg { width: 16px; height: 16px; }
+  .vcard .vtitle { padding: 14px 18px 16px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+
+  .shorts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+  }
+  .scard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .scard .vwrap video { aspect-ratio: 9/16; }
+  .scard .vcover svg { width: 44px; height: 44px; }
+  .scard .stitle { padding: 10px 14px 2px; font-size: 12px; font-weight: 600; line-height: 1.35; }
+  .scard .sviews { padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+
+  /* ---------- Covers ---------- */
+  .covers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .covers { align-items: start; }
+  .covers img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    cursor: zoom-in;
+    transition: opacity 0.2s;
+  }
+  .covers img:hover { opacity: 0.85; }
+
+  /* ---------- Gear ---------- */
+  .gear {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 32px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .gear .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .gear .row:last-child { border-bottom: none; }
+  .gear .k {
+    flex: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .gear .v { font-size: 14px; text-align: right; }
+
+  /* ---------- AI ---------- */
+  .ai-lead {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 62ch;
+    margin-bottom: 14px;
+  }
+  .ai-note { color: var(--muted); font-size: 14px; max-width: 62ch; margin-bottom: 36px; }
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .ai-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .ai-item b { display: block; margin-bottom: 6px; font-size: 14px; }
+  .ai-item p { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+  /* ---------- Contacts ---------- */
+  .contacts { padding: 88px 0 96px; text-align: center; }
+  .contacts .sub { margin: 12px auto 0; color: var(--muted); max-width: 50ch; }
+  .contact-links { display: flex; justify-content: center; margin-top: 34px; }
+  .btn-tg { padding: 17px 38px; font-size: 15px; }
+  .btn-tg svg { width: 20px; height: 20px; }
+
+  /* ---------- Dot nav ---------- */
+  .dotnav {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dotnav a {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background 0.2s, transform 0.2s;
+    display: block;
+  }
+  .dotnav a:hover { background: var(--muted); }
+  .dotnav a.active { background: var(--accent); transform: scale(1.3); }
+  .dotnav a span {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  .dotnav a:hover span { opacity: 1; }
+
+  /* ---------- Back to top ---------- */
+  #totop {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 80;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, background 0.2s;
+    font-family: inherit;
+  }
+  #totop.show { opacity: 1; pointer-events: auto; }
+  #totop:hover { background: var(--accent); color: #000; }
+  #totop svg { width: 18px; height: 18px; }
+
+  /* ---------- Lightbox ---------- */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    cursor: default;
+  }
+
+  /* ---------- Edit mode ---------- */
+  #editbar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  #editbar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  #editbar button {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  #editbar button.primary { background: var(--accent); color: #000; border-color: var(--accent); }
+  body.editing [data-e] { outline: 1px dashed rgba(0,186,255,0.55); outline-offset: 3px; cursor: text; }
+  body.editing [data-e]:focus { outline: 1px solid var(--accent); }
+
+  @media (max-width: 900px) {
+    .dotnav { display: none; }
+    .pipe { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 52px 0; }
+    .hero-inner { padding: 96px 20px 56px; }
+    .hero .role { font-size: 64px; }
+    .sec-num { font-size: 48px; }
+    .pipe { grid-template-columns: 1fr; }
+    .gear { padding: 2px 22px; }
+    .gear .row { flex-direction: column; gap: 2px; padding: 12px 0; }
+    .gear .v { text-align: left; }
+    #totop { right: 16px; bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Dot nav -->
+<nav class="dotnav" aria-label="Навигация по разделам">
+  <a href="#pipeline"><span>Процесс</span></a>
+  <a href="#numbers"><span>Результаты</span></a>
+  <a href="#videos"><span>Ролики</span></a>
+  <a href="#shorts"><span>Shorts</span></a>
+  <a href="#covers"><span>Дизайн</span></a>
+  <a href="#gear"><span>Техника</span></a>
+  <a href="#ai"><span>ИИ</span></a>
+  <a href="#contacts"><span>Контакты</span></a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <video autoplay muted loop playsinline poster="assets/posters/opening.jpg">
+    <source src="assets/videos/opening.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <span class="role" data-e="role">контент продюсер</span>
+    <h1 data-e="h1">Роман Ермаков</h1>
+    <p class="pitch" data-e="pitch">Закрываю полный цикл контент-производства в&nbsp;одно лицо: от&nbsp;стратегии и&nbsp;сценария до&nbsp;съёмки, монтажа и&nbsp;аналитики. Четыре года в&nbsp;нише недвижимости СПб — делаю контент, который приводит лидов.</p>
+    <div class="hero-stats">
+      <span class="chip"><b>10 млн</b> просмотров</span>
+      <span class="chip"><b>5 лет</b> в коммерческом видео</span>
+      <span class="chip"><b>90%</b> заявок — целевые</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="#contacts">Связаться</a>
+      <a class="btn btn-ghost" href="#videos">Смотреть работы</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Пайплайн -->
+  <section id="pipeline">
+    <div class="sec-head">
+      <span class="sec-num">Как я работаю</span>
+      <h2 data-e="h2-pipeline">Полный цикл в одно лицо</h2>
+      <p class="sec-lead" data-e="lead-pipeline">Заказчик получает производственную студию в&nbsp;формате одного специалиста: без передачи этапов на&nbsp;аутсорс, без потери смысла между звеньями.</p>
+    </div>
+    <div class="pipe">
+      <div class="step"><div class="n">01</div><h3>Стратегия</h3><p>Позиционирование канала, рубрики, цели по&nbsp;воронке</p></div>
+      <div class="step"><div class="n">02</div><h3>Контент-план</h3><p>Темы, форматы, регулярность, сезонность рынка</p></div>
+      <div class="step"><div class="n">03</div><h3>Сценарий</h3><p>Ресерч, структура, хуки — с&nbsp;ручной доработкой после ИИ-черновика</p></div>
+      <div class="step"><div class="n">04</div><h3>Съёмка</h3><p>Композиция, свет, звук, цвет. Свой продакшн-кит</p></div>
+      <div class="step"><div class="n">05</div><h3>Спикер</h3><p>Постановка подачи, работа с&nbsp;непрофессиональными героями</p></div>
+      <div class="step"><div class="n">06</div><h3>Пост-продакшн</h3><p>Монтаж, цветокоррекция, моушн-графика, саунд-дизайн</p></div>
+      <div class="step"><div class="n">07</div><h3>Публикация</h3><p>YouTube, VK, Telegram, Shorts. SEO-оптимизация</p></div>
+      <div class="step"><div class="n">08</div><h3>Аналитика</h3><p>Отчётность по&nbsp;воронке: от&nbsp;просмотра до&nbsp;заявки</p></div>
+    </div>
+  </section>
+
+  <!-- Цифры -->
+  <section id="numbers">
+    <div class="sec-head">
+      <span class="sec-num">Результаты</span>
+      <h2 data-e="h2-numbers">Контент, который продаёт</h2>
+      <p class="sec-lead" data-e="lead-numbers">Канал агентства недвижимости веду в&nbsp;одиночку: стратегия, производство, публикация, аналитика. Главная метрика — не&nbsp;охваты, а&nbsp;заявки. Детали воронки — под&nbsp;NDA, готов обсудить на&nbsp;собеседовании.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">10 млн</div><div class="lbl" data-e="st1">просмотров канала</div></div>
+      <div class="stat"><div class="num">27 тыс</div><div class="lbl" data-e="st2">подписчиков</div></div>
+      <div class="stat"><div class="num">75%</div><div class="lbl" data-e="st3">удержание в&nbsp;первые 30&nbsp;секунд</div></div>
+      <div class="stat"><div class="num">CTR 10%</div><div class="lbl" data-e="st4">в&nbsp;первую неделю</div></div>
+    </div>
+    <div class="shots">
+      <figure><img src="assets/analytics/channel.png" alt="Общая статистика канала" class="zoomable"><figcaption data-e="cap1">Канал за&nbsp;всё время: просмотры, подписчики, часы просмотра</figcaption></figure>
+      <figure><img src="assets/analytics/long.png" alt="Аналитика длинных роликов" class="zoomable"><figcaption data-e="cap2">Длинный формат: CTR, удержание вступления</figcaption></figure>
+      <figure><img src="assets/analytics/shorts.png" alt="Аналитика коротких роликов" class="zoomable"><figcaption data-e="cap3">Shorts: лучшие ролики — 790 и&nbsp;724&nbsp;тыс. просмотров</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Длинные ролики -->
+  <section id="videos">
+    <div class="sec-head">
+      <span class="sec-num">Длинный формат</span>
+      <h2 data-e="h2-videos">Обзоры и аналитика рынка</h2>
+      <p class="sec-lead" data-e="lead-videos">Обзоры&nbsp;ЖК, разборы застройщиков, ипотека и&nbsp;тренды рынка. Полный цикл на&nbsp;мне: сценарий, съёмка, спикер, монтаж, цветокоррекция, моушн, саунд-дизайн, обложка, SEO.</p>
+    </div>
+    <div class="videos">
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/skidki.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/skidki.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt1">Началось! Скидки до&nbsp;20% на&nbsp;квартиры в&nbsp;СПб</div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/setl_dvorcovy.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/setl_dvorcovy.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt2">Старт продаж ЖК&nbsp;Сетл Дворцовый и&nbsp;сравнение с&nbsp;КВС Любоград</div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/materik.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/materik.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt4">Дно пробито! Что не&nbsp;так с&nbsp;ЖК&nbsp;Материк от&nbsp;Петрострой</div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/gorod_pervyh.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/gorod_pervyh.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt5">Ловушка для&nbsp;покупателей! ЖК&nbsp;Город первых от&nbsp;ЦДС</div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/murino_romashki.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/murino_romashki.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt6">Ад в&nbsp;Мурино! ЖК&nbsp;Ромашки и&nbsp;Силы природы</div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/lampo.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/lampo.jpg')"></div>
+          <button class="expand" title="Во весь экран" aria-label="Во весь экран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+        </div>
+        <div class="vtitle" data-e="vt7">Дно пробито! ЖК&nbsp;Лампо в&nbsp;Мурино</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Короткие ролики -->
+  <section id="shorts">
+    <div class="sec-head">
+      <span class="sec-num">Короткий формат</span>
+      <h2 data-e="h2-shorts">Shorts с миллионными охватами</h2>
+      <p class="sec-lead" data-e="lead-shorts">Историческая линейка о&nbsp;Петербурге — контент, который расширяет аудиторию канала за&nbsp;пределы покупателей квартир и&nbsp;прогревает её&nbsp;для&nbsp;основных роликов.</p>
+    </div>
+    <div class="shorts-row">
+      <div class="scard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/vosstaniya.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/vosstaniya.jpg')"></div>
+        </div>
+        <div class="stitle">Площадь Восстания 300 лет назад</div>
+        <div class="sviews">790 тыс. просмотров</div>
+      </div>
+      <div class="scard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/doroga.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/doroga.jpg')"></div>
+        </div>
+        <div class="stitle">Самая престижная дорога Петербурга</div>
+        <div class="sviews">724 тыс. просмотров</div>
+      </div>
+      <div class="scard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/isaakiy.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/isaakiy.jpg')"></div>
+        </div>
+        <div class="stitle">Исаакиевский собор строили 40 лет</div>
+        <div class="sviews">167 тыс. просмотров</div>
+      </div>
+      <div class="scard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/dvorets.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/dvorets.jpg')"></div>
+        </div>
+        <div class="stitle">Дворец, в который власть так и не въехала</div>
+        <div class="sviews">130 тыс. просмотров</div>
+      </div>
+      <div class="scard">
+        <div class="vwrap">
+          <video controls preload="none" src="assets/videos/obvodny.mp4"></video>
+          <div class="vcover" style="--thumb: url('assets/posters/obvodny.jpg')"></div>
+        </div>
+        <div class="stitle">Обводный канал копали 65 лет</div>
+        <div class="sviews">историческая линейка</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Дизайн -->
+  <section id="covers">
+    <div class="sec-head">
+      <span class="sec-num">Дизайн</span>
+      <h2 data-e="h2-covers">Дизайн код</h2>
+      <p class="sec-lead" data-e="lead-covers">Дизайн-система обложек — тоже моя работа: единая конструкция, крупная типографика, акцентный цвет рубрики. Нажмите, чтобы рассмотреть.</p>
+    </div>
+    <div class="covers">
+      <img src="assets/covers/1.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/2.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/3.webp" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/4.webp" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/5.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/6.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/7.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/8.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/9.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/10.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/12.jpg" alt="Обложка канала" class="zoomable">
+      <img src="assets/covers/13.jpg" alt="Обложка канала" class="zoomable">
+    </div>
+  </section>
+
+  <!-- Оборудование -->
+  <section id="gear">
+    <div class="sec-head">
+      <span class="sec-num">Техника</span>
+      <h2 data-e="h2-gear">Свой продакшн-кит</h2>
+      <p class="sec-lead" data-e="lead-gear">Полный комплект для&nbsp;съёмки интервью и&nbsp;репортажа — аренда не&nbsp;потребуется.</p>
+    </div>
+    <div class="gear">
+      <div class="row"><span class="k">Камера</span><span class="v">Sony A7C II</span></div>
+      <div class="row"><span class="k">Оптика</span><span class="v">Sony 24–50mm f/2.8 G</span></div>
+      <div class="row"><span class="k">Звук</span><span class="v">RØDE Wireless Pro</span></div>
+      <div class="row"><span class="k">Свет</span><span class="v">Aputure Amaran 600x + 2× Amaran 60x</span></div>
+      <div class="row"><span class="k">Софтбоксы</span><span class="v">Light Dome III, Light Dome III mini</span></div>
+    </div>
+  </section>
+
+  <!-- ИИ -->
+  <section id="ai">
+    <div class="sec-head">
+      <span class="sec-num">ИИ в производстве</span>
+      <h2 data-e="h2-ai">ИИ как усилитель, а не замена</h2>
+    </div>
+    <p class="ai-lead" data-e="ai-quote">ИИ уже часть конкурентной среды: игнорировать его — значит проигрывать в&nbsp;скорости. Но&nbsp;подход «всё через ИИ» даёт однотипный пустой контент, который сливается с&nbsp;массой. Мой принцип: черновую работу и&nbsp;рутину отдаю инструментам, финальные решения остаются за&nbsp;человеком.</p>
+    <p class="ai-note" data-e="ai-note">Каждый ИИ-черновик — сценарий, визуал, озвучка — проходит ручную доработку.</p>
+    <div class="ai-grid">
+      <div class="ai-item"><b>Генерация изображений и видео</b><p>Быстрые концепты, фоны, элементы обложек</p></div>
+      <div class="ai-item"><b>Озвучка и нейроаватары</b><p>Черновая озвучка, тесты драматургии до&nbsp;съёмки</p></div>
+      <div class="ai-item"><b>Ресерч и сценарии</b><p>Глубокий ресерч темы → черновик → ручная редакция</p></div>
+      <div class="ai-item"><b>Дизайн и обложки</b><p>Визуальный код, вариативность, ускорение рутины</p></div>
+      <div class="ai-item"><b>Автоматизация рутины</b><p>Транскрибация, черновой монтаж, регламентные задачи</p></div>
+      <div class="ai-item"><b>Аналитика</b><p>Разбор рынка и&nbsp;конкурентов, поиск инфоповодов</p></div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="contacts">
+    <span class="sec-num">Контакты</span>
+    <h2 data-e="h2-contacts">Обсудим ваш контент?</h2>
+    <p class="sub" data-e="sub-contacts">Санкт-Петербург, удалённо или гибрид. Быстрее всего — в&nbsp;Телеграме.</p>
+    <div class="contact-links">
+      <a class="btn btn-main btn-tg" href="https://t.me/mooddissonance">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.7-1.6-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.5 1.4 1.7 5.4c.3 1 1.5 1.3 2.3.6l2.5-2.4 4.6 3.4c.8.6 2 .2 2.2-.8l2.3-14.8zM8.6 12.6l9.2-6.4c.2-.2.5.1.3.3l-7.5 7-.3 3-2-3.7c-.1-.1 0-.3.3-.5z"/></svg>
+        Telegram — @mooddissonance
+      </a>
+    </div>
+    <p class="bb-link" style="margin-top: 22px;"><a href="brandbook.html" style="color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 1px dashed var(--muted);">Брендбук канала — отдельная страница</a></p>
+  </section>
+
+</div>
+
+<!-- Back to top -->
+<button id="totop" title="Наверх" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- Lightbox -->
+<div id="lightbox"></div>
+
+<!-- Edit bar -->
+<div id="editbar">
+  <span class="dot"></span>
+  <span>Режим редактирования</span>
+  <button class="primary" id="edit-save">Сохранить</button>
+  <button id="edit-reset">Сбросить</button>
+  <button id="edit-exit">Выйти</button>
+</div>
+
+<script>
+(function () {
+  var PLAY_SVG = '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="rgba(20,20,20,0.55)" stroke="rgba(255,255,255,0.85)" stroke-width="2"/><path d="M26 21l17 11-17 11z" fill="#fff"/></svg>';
+
+  /* ---------- Video covers: клик → показать и запустить ---------- */
+  document.querySelectorAll('.vcover').forEach(function (cover) {
+    cover.insertAdjacentHTML('afterbegin', PLAY_SVG);
+    cover.addEventListener('click', function () {
+      var wrap = cover.closest('.vwrap');
+      wrap.classList.add('playing');
+      var v = wrap.querySelector('video');
+      if (v) v.play();
+    });
+  });
+
+  /* ---------- Expand: нативный fullscreen того же видео — просмотр не прерывается ---------- */
+  document.querySelectorAll('button.expand').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.vwrap');
+      wrap.classList.add('playing');
+      var v = wrap.querySelector('video');
+      if (!v) return;
+      if (v.requestFullscreen) v.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); /* iOS Safari */
+      if (v.paused) v.play();
+    });
+  });
+
+  /* ---------- Lightbox для изображений ---------- */
+  var lb = document.getElementById('lightbox');
+
+  function closeLb() {
+    lb.classList.remove('open');
+    lb.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) closeLb();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLb();
+  });
+
+  document.querySelectorAll('img.zoomable').forEach(function (img) {
+    img.addEventListener('click', function () {
+      var big = document.createElement('img');
+      big.src = img.src;
+      big.alt = img.alt;
+      lb.innerHTML = '';
+      lb.appendChild(big);
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  /* ---------- Dot nav: активный раздел ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.dotnav a'));
+  var sections = navLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(function (s) { io.observe(s); });
+
+  /* ---------- Back to top ---------- */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function () {
+    totop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  totop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- Edit mode (только для автора: Ctrl+Shift+E или #edit) ---------- */
+  var STORE_KEY = 'pf-edits-v1';
+  var bar = document.getElementById('editbar');
+
+  function getEdits() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+
+  function applyEdits() {
+    var edits = getEdits();
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      if (edits[el.dataset.e] !== undefined) el.innerHTML = edits[el.dataset.e];
+    });
+  }
+
+  function setEditing(on) {
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      el.contentEditable = on ? 'true' : 'false';
+    });
+    bar.style.display = on ? 'flex' : 'none';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.shiftKey && e.code === 'KeyE') {
+      e.preventDefault();
+      setEditing(!document.body.classList.contains('editing'));
+    }
+  });
+
+  if (location.hash === '#edit') setEditing(true);
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#edit') setEditing(true);
+  });
+
+  document.getElementById('edit-save').addEventListener('click', function () {
+    var edits = getEdits();
+    document.querySelectorAll('[data-e]').forEach(function (el) {
+      edits[el.dataset.e] = el.innerHTML;
+    });
+    localStorage.setItem(STORE_KEY, JSON.stringify(edits));
+    setEditing(false);
+  });
+
+  document.getElementById('edit-reset').addEventListener('click', function () {
+    localStorage.removeItem(STORE_KEY);
+    location.reload();
+  });
+
+  document.getElementById('edit-exit').addEventListener('click', function () {
+    setEditing(false);
+  });
+
+  applyEdits();
+})();
+</script>
+
+</body>
+</html>

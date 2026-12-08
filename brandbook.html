@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Брендбук — Никита Краснов · Всё о недвижимости</title>
+<style>
+  @font-face {
+    font-family: 'Dela Gothic One';
+    src: url('assets/fonts/DelaGothicOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'Disruptors Script';
+    src: url('assets/fonts/Disruptor\'s Script.otf') format('opentype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'NEXT ART';
+    src: url('assets/fonts/NEXT ART_Light.otf') format('opentype');
+    font-weight: 300;
+  }
+  @font-face {
+    font-family: 'NEXT ART';
+    src: url('assets/fonts/NEXT ART_Regular.otf') format('opentype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'NEXT ART';
+    src: url('assets/fonts/NEXT ART_SemiBold.otf') format('opentype');
+    font-weight: 600;
+  }
+  @font-face {
+    font-family: 'NEXT ART';
+    src: url('assets/fonts/NEXT ART_Bold.otf') format('opentype');
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #0d0d0d;
+    --bg-soft: #161616;
+    --line: #262626;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --accent: #d0ff14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'NEXT ART', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Cover ---------- */
+  .cover { padding: 48px 0 0; }
+  .cover img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 4px 0;
+  }
+  .cover-meta h1 {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .cover-meta .tag {
+    font-family: 'Disruptors Script', cursive;
+    font-size: 26px;
+    color: var(--accent);
+  }
+  .cover-sub {
+    padding: 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .sec-head { margin-bottom: 40px; }
+  .sec-num {
+    font-family: 'NEXT ART', sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    display: block;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .sec-lead {
+    margin-top: 12px;
+    color: var(--muted);
+    max-width: 640px;
+  }
+
+  /* ---------- Logo ---------- */
+  .logo-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 56px 32px;
+    text-align: center;
+  }
+  .logo-word {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .logo-tag {
+    font-family: 'Disruptors Script', cursive;
+    color: var(--accent);
+    font-size: clamp(26px, 4vw, 40px);
+    margin-top: 6px;
+  }
+  .logo-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .note {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .note h3 {
+    font-family: 'NEXT ART', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .note p { font-size: 14px; color: var(--muted); }
+
+  /* ---------- Colors ---------- */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .swatch {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+  .swatch .chip { height: 88px; }
+  .swatch .info { padding: 12px 14px; }
+  .swatch .name {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .swatch .hex { font-size: 13px; color: var(--muted); }
+  .swatch .role { font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+  .palette-label {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin: 32px 0 16px;
+  }
+
+  /* ---------- Fonts ---------- */
+  .font-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+  .font-card .sample { margin-bottom: 14px; }
+  .sample-dela {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .sample-script {
+    font-family: 'Disruptors Script', cursive;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .sample-next { font-size: 20px; }
+  .sample-next .w300 { font-weight: 300; }
+  .sample-next .w400 { font-weight: 400; }
+  .sample-next .w600 { font-weight: 600; }
+  .sample-next .w700 { font-weight: 700; }
+  .font-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .font-meta .fname { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+  .font-meta .frole { color: var(--muted); font-size: 13px; }
+
+  /* ---------- Rules ---------- */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .rule {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .rule.do  { border-top: 3px solid var(--accent); }
+  .rule.dont { border-top: 3px solid #f93f37; }
+  .rule h3 {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+  .rule.do h3 { color: var(--accent); }
+  .rule.dont h3 { color: #f93f37; }
+  .rule ul { list-style: none; }
+  .rule li { font-size: 14px; color: var(--muted); padding: 4px 0 4px 18px; position: relative; }
+  .rule li::before { content: '—'; position: absolute; left: 0; color: var(--text); }
+
+  /* ---------- Applications ---------- */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .app-slot {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-soft);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+  }
+  .app-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+  footer {
+    padding: 48px 0 64px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Обложка -->
+  <div class="cover">
+    <img src="assets/banner.jpg" alt="Баннер канала Никита Краснов — всё о недвижимости">
+    <div class="cover-meta">
+      <h1>Брендбук канала</h1>
+      <span class="tag">всё о недвижимости</span>
+    </div>
+    <p class="cover-sub">YouTube · VK · Telegram — айдентика, палитра, типографика, правила применения · 2025</p>
+  </div>
+
+  <!-- Логотип -->
+  <section id="logo">
+    <div class="sec-head">
+      <span class="sec-num">Раздел 01</span>
+      <h2>Логотип</h2>
+      <p class="sec-lead">Знак построен на контрасте двух начертаний: жёсткий акцидентный капс — про экспертность и рынок, рукописная строка — про живую подачу. Фирменный мотив — контурный силуэт городской застройки.</p>
+    </div>
+    <div class="logo-card">
+      <div class="logo-word">Никита<br>Краснов</div>
+      <div class="logo-tag">всё о недвижимости</div>
+    </div>
+    <div class="logo-notes">
+      <div class="note">
+        <h3>Конструкция</h3>
+        <p>Имя — Dela Gothic One, всегда капсом. Теглайн — Disruptor's Script, строчными, только акцентным цветом.</p>
+      </div>
+      <div class="note">
+        <h3>Фон</h3>
+        <p>Основная версия — на чёрном. Силуэт застройки используется как фоновый паттерн с пониженной непрозрачностью и не конкурирует со знаком.</p>
+      </div>
+      <div class="note">
+        <h3>Охранное поле</h3>
+        <p>Минимальный отступ вокруг знака — высота буквы «Н» в слове «Никита». Логотип не перекрашивается: только белый + акцент.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Цвет -->
+  <section id="color">
+    <div class="sec-head">
+      <span class="sec-num">Раздел 02</span>
+      <h2>Цвет</h2>
+      <p class="sec-lead">База — чёрный и белый. Акцентная палитра работает как система меток: у каждой рубрики или формата может быть свой цвет, но основа остаётся неизменной.</p>
+    </div>
+
+    <div class="palette-label">База</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#0d0d0d; border-bottom:1px solid var(--line);"></div>
+        <div class="info"><div class="name">Чёрный</div><div class="hex">#0D0D0D</div><div class="role">Фон</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffffff;"></div>
+        <div class="info"><div class="name">Белый</div><div class="hex">#FFFFFF</div><div class="role">Текст / знак</div></div>
+      </div>
+    </div>
+
+    <div class="palette-label">Ключевой акцент</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#d0ff14;"></div>
+        <div class="info"><div class="name">Green Lizard</div><div class="hex">#D0FF14</div><div class="role">Теглайн, выделения, CTA</div></div>
+      </div>
+    </div>
+
+    <div class="palette-label">Поддерживающая палитра</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#f93f37;"></div>
+        <div class="info"><div class="name">Tart Orange</div><div class="hex">#F93F37</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffcc33;"></div>
+        <div class="info"><div class="name">Honey Yellow</div><div class="hex">#FFCC33</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffff33;"></div>
+        <div class="info"><div class="name">Yellow RYB</div><div class="hex">#FFFF33</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#00ccff;"></div>
+        <div class="info"><div class="name">Capri</div><div class="hex">#00CCFF</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#0b68fe;"></div>
+        <div class="info"><div class="name">Bluetiful</div><div class="hex">#0B68FE</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#7f00ff;"></div>
+        <div class="info"><div class="name">Violet Color Wheel</div><div class="hex">#7F00FF</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#fc74fd;"></div>
+        <div class="info"><div class="name">Pink Flamingo</div><div class="hex">#FC74FD</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Шрифты -->
+  <section id="type">
+    <div class="sec-head">
+      <span class="sec-num">Раздел 03</span>
+      <h2>Типографика</h2>
+      <p class="sec-lead">Три шрифта с жёсткими ролями: акцидентный кричит, рукописный подписывает, текстовый объясняет.</p>
+    </div>
+
+    <div class="font-card">
+      <div class="sample sample-dela">Недвижимость<br>Санкт-Петербурга</div>
+      <div class="font-meta">
+        <span class="fname">Dela Gothic One</span>
+        <span class="frole">Акцидентный — заголовки, обложки, титры. Только капс, только короткие строки.</span>
+      </div>
+    </div>
+
+    <div class="font-card">
+      <div class="sample sample-script">всё о недвижимости</div>
+      <div class="font-meta">
+        <span class="fname">Disruptor's Script</span>
+        <span class="frole">Рукописный акцент — теглайны и подписи. Не более одной строки, только в паре с акцидентным.</span>
+      </div>
+    </div>
+
+    <div class="font-card">
+      <div class="sample sample-next">
+        <div class="w700">Обзор новостроек: что купить в 2026 году</div>
+        <div class="w600">Разбираем районы, цены и ипотечные программы</div>
+        <div class="w300" style="margin-top:6px;">Подробный разбор рынка: от стартовых локаций до премиальных ЖК. Цифры, графики, выводы — без воды и рекламы.</div>
+      </div>
+      <div class="font-meta">
+        <span class="fname">NEXT ART</span>
+        <span class="frole">Текстовый — подзаголовки, титры, описания. Light/Regular для набора, SemiBold/Bold для акцентов.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Правила -->
+  <section id="rules">
+    <div class="sec-head">
+      <span class="sec-num">Раздел 04</span>
+      <h2>Правила применения</h2>
+    </div>
+    <div class="rules">
+      <div class="rule do">
+        <h3>Можно</h3>
+        <ul>
+          <li>Чёрный фон + белый текст — основа всех носителей</li>
+          <li>Один акцентный цвет на рубрику или серию</li>
+          <li>Зелёный акцент — для теглайна, ключевых слов и CTA</li>
+          <li>Силуэт застройки как фоновый паттерн</li>
+          <li>Гибкая смена фонов внутри акцентной палитры</li>
+        </ul>
+      </div>
+      <div class="rule dont">
+        <h3>Нельзя</h3>
+        <ul>
+          <li>Перекрашивать логотип — только белый + акцент</li>
+          <li>Больше двух акцентов в одном макете</li>
+          <li>Рукописный шрифт для длинных текстов</li>
+          <li>Светлый фон для основной версии знака</li>
+          <li>Новые цвета вне утверждённой палитры</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Применение -->
+  <section id="apps">
+    <div class="sec-head">
+      <span class="sec-num">Раздел 05</span>
+      <h2>Носители</h2>
+      <p class="sec-lead">Система в деле: обложки роликов канала. Единая конструкция — крупный капс на контрастной плашке, акцентная строка цветом рубрики.</p>
+    </div>
+    <div class="apps-grid">
+      <div class="app-slot"><img src="assets/covers/1.jpg" alt="Обложка: Премиум от Сетл? Кристалл Холл"></div>
+      <div class="app-slot"><img src="assets/covers/3.webp" alt="Обложка: Старт продаж ЖК Гений"></div>
+      <div class="app-slot"><img src="assets/covers/4.webp" alt="Обложка: Старт продаж Setl Дворцовый"></div>
+      <div class="app-slot"><img src="assets/covers/5.jpg" alt="Обложка: Худший ЖК Питера — Курортный квартал"></div>
+      <div class="app-slot"><img src="assets/covers/9.jpg" alt="Обложка: Обвал рынка начинается 2026"></div>
+      <div class="app-slot"><img src="assets/covers/13.jpg" alt="Обложка: Застройщики сдались? Скидки до 20%"></div>
+    </div>
+    <p style="margin-top:24px;"><a href="index.html" style="color:var(--accent); text-decoration:none;">← На главную страницу портфолио</a></p>
+  </section>
+
+  <footer>
+    <span>Брендбук канала «Никита Краснов — всё о недвижимости»</span>
+    <span>Дизайн и система — Роман Ермаков, 2025</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
